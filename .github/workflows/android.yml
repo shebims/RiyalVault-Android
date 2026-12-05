@@ -28,14 +28,12 @@ jobs:
       - name: Extract Android project
         run: |
           mkdir -p project
-          unzip -o Vault_Riyal.zip -d project
+          unzip -o "vault riyal.zip" -d project
 
       - name: Build RiyalVault APK
         run: |
           chmod +x project/RiyalVault-Android/gradlew
-          project/RiyalVault-Android/gradlew \
-            -p project/RiyalVault-Android \
-            assembleDebug
+          project/RiyalVault-Android/gradlew -p project/RiyalVault-Android assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4

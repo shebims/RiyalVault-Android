@@ -1,13 +1,17 @@
+
 name: Build RiyalVault APK
 
 on:
   workflow_dispatch:
   push:
-    branches: [ main, master ]
+    branches:
+      - main
+      - master
 
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -20,17 +24,22 @@ jobs:
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: '8.9'
 
       - name: Extract Android project
-        run: unzip -o "Vault_Riyal.zip" -d project
+        run: |
+          mkdir -p project
+          unzip -o Vault_Riyal.zip -d project
 
-      -Vault riyal APK
-        run:/gradlew -p project/RiyalVault-Android assembleDebug
+      - name: Build RiyalVault APK
+        run: |
+          chmod +x project/RiyalVault-Android/gradlew
+          project/RiyalVault-Android/gradlew \
+            -p project/RiyalVault-Android \
+            assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: RiyalVault-APK
           path: project/RiyalVault-Android/app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error

@@ -22,22 +22,30 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v4
-
       - name: Extract Android project
         run: |
           mkdir -p project
           unzip -o "vault riyal.zip" -d project
 
-      - name: Build RiyalVault APK
+      - name: Find and Build Android APK
         run: |
-          chmod +x project/RiyalVault-Android/gradlew
-          project/RiyalVault-Android/gradlew -p project/RiyalVault-Android assembleDebug
+          GRADLEW=$(find project -type f -name gradlew | head -n 1)
+
+          if [ -z "$GRADLEW" ]; then
+            echo "ERROR: Gradle wrapper not found!"
+            find project -maxdepth 4 -type f | head -100
+            exit 1
+          fi
+
+          PROJECT_DIR=$(dirname "$GRADLEW")
+          chmod +x "$GRADLEW"
+
+          cd "$PROJECT_DIR"
+          ./gradlew assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: RiyalVault-APK
-          path: project/RiyalVault-Android/app/build/outputs/apk/debug/*.apk
+          path: project/**/build/outputs/apk/debug/*.apk
           if-no-files-found: error

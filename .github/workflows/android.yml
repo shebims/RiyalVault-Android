@@ -24,10 +24,10 @@ jobs:
           gradle-version: '8.9'
 
       - name: Extract Android project
-        run: unzip -o "vault riyal.zip" -d project
+        run: unzip -o "Vault_Riyal.zip" -d project
 
       - name: Build APK
-        run: gradle -p project/RiyalVault-Android assembleDebug
+        run:/gradlew -p project/RiyalVault-Android assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4

@@ -26,7 +26,7 @@ jobs:
       - name: Extract Android project
         run: unzip -o "Vault_Riyal.zip" -d project
 
-      - name: Build APK
+      -Vault riyal APK
         run:/gradlew -p project/RiyalVault-Android assembleDebug
 
       - name: Upload APK
